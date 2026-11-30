@@ -1,1 +1,15 @@
-
+ "use client";
+import { useState } from "react";
+import Link from "next/link";
+import { LayoutDashboard, FileText, Settings, TrendingUp, Plus, Eye, Edit3 } from "lucide-react";
+const initial=[["Gold Finds Support as Yields Ease","Gold","Published"],["Markets Open With Risk in Focus","Global Markets","Published"],["Bitcoin Tests a New Range","Crypto","Draft"]];
+export default function AdminPage(){ const [tab,setTab]=useState("Overview"); const [items,setItems]=useState(initial);
+ return <div className="admin-shell">
+ <aside className="admin-side"><img src="/logo.svg" alt="DALMA" className="logo"/><nav>{[["Overview",LayoutDashboard],["Articles",FileText],["Trending",TrendingUp],["Settings",Settings]].map(([x,I]:any)=><a href="#" className={tab===x?"active":""} onClick={e=>{e.preventDefault();setTab(x)}} key={x}><I size={16}/> {x}</a>)}</nav><div style={{marginTop:30}}><Link className="btn btn-ghost" href="/">← View site</Link></div></aside>
+ <main className="admin-main"><div className="page-head" style={{marginBottom:18}}><div><div className="eyebrow">DALMA CMS</div><h1 style={{fontSize:42}}>{tab}</h1></div><span className="demo">LOCAL DEMO STATE</span></div>
+ {tab==="Overview"&&<><div className="grid grid-4"><div className="card kpi"><span>Total articles</span><strong>24</strong></div><div className="card kpi"><span>Published</span><strong>18</strong></div><div className="card kpi"><span>Drafts</span><strong>6</strong></div><div className="card kpi"><span>Trending topics</span><strong>8</strong></div></div><div className="card card-pad" style={{marginTop:20}}><h3>Recent activity</h3><p className="muted small">Frontend controls are interactive locally. No secure backend, database or external service is connected.</p></div></>}
+ {tab==="Articles"&&<><div className="admin-actions"><button className="btn btn-primary" onClick={()=>setItems([...items,["New demonstration article","Market","Draft"]])}><Plus size={16}/> Create article</button><button className="btn"><Eye size={16}/> Preview</button></div><div className="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead><tbody>{items.map((x,i)=><tr key={i}><td>{x[0]}</td><td>{x[1]}</td><td><span className="demo">{x[2]}</span></td><td><button className="icon-btn" onClick={()=>alert("Demo edit action")}><Edit3 size={15}/></button></td></tr>)}</tbody></table></div></>}
+ {tab==="Trending"&&<div className="card card-pad"><h3>Trending management</h3><p className="muted small">Demo controls for ranking homepage topics. Changes live only in browser state.</p><div className="admin-actions"><button className="btn btn-primary" onClick={()=>alert("Demo trending item created")}><Plus size={16}/> Add topic</button></div></div>}
+ {tab==="Settings"&&<div className="grid grid-2"><div className="card card-pad"><h3>Website settings</h3><p className="muted small">Brand, editorial defaults and navigation settings.</p><div className="field"><label>Site title</label><input value="DALMA — DAILY MARGIN" readOnly/></div></div><div className="card card-pad"><h3>Advertisement placement</h3><p className="muted small">UI-only placement settings. No AdSense or paid ad network is connected.</p><button className="btn">Top banner · Enabled</button></div></div>}
+ </main></div>
+}
