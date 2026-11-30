@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" role="img" aria-labelledby="title desc">
+<title>DALMA — DAILY MARGIN</title><desc>Geometric violet DALMA symbol and white wordmark with Daily Margin tagline.</desc>
+<defs><linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B9A7FF"/><stop offset=".48" stop-color="#8C6BEA"/><stop offset="1" stop-color="#5E45BA"/></linearGradient></defs>
+<g transform="translate(18 24)">
+<path d="M0 0h54c36 0 62 25 62 57s-26 57-62 57H0V0zm27 25v64h27c21 0 35-12 35-32S75 25 54 25H27z" fill="url(#v)"/>
+<path d="M125 114l49-114h28l50 114h-30l-10-27h-49l-10 27h-28zm47-51h31l-15-40-16 40z" fill="url(#v)"/>
+</g>
+<text x="300" y="95" fill="#fff" font-family="Manrope,Arial,sans-serif" font-size="70" font-weight="800" letter-spacing="7">DALMA</text>
+<text x="305" y="137" fill="#A7ADBE" font-family="DM Sans,Arial,sans-serif" font-size="17" font-weight="600" letter-spacing="8">DAILY MARGIN</text>
+</svg>
