@@ -1,10 +1,12 @@
+import type { Metadata } from "next";
 import "./globals.css";
-import SiteHeader from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "DALMA — Daily Margin",
-  description: "Financial Markets & Trading Information",
+  description:
+    "Financial markets, trading information, analysis, and education.",
 };
 
 export default function RootLayout({
@@ -15,9 +17,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <SiteHeader />
-        <main>{children}</main>
-        <SiteFooter />
+        <div className="min-h-screen w-full overflow-x-hidden bg-[#06070b] text-white">
+          <SiteHeader />
+
+          <main className="w-full max-w-full overflow-x-hidden">
+            {children}
+          </main>
+
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );
