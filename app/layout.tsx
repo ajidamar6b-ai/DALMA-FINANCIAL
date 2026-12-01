@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: "DALMA — Daily Margin",
@@ -16,16 +14,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
-        <div className="min-h-screen w-full overflow-x-hidden bg-[#06070b] text-white">
-          <SiteHeader />
-
-          <main className="w-full max-w-full overflow-x-hidden">
-            {children}
-          </main>
-
-          <SiteFooter />
-        </div>
+      <body className="min-h-screen overflow-x-hidden bg-[#06070b] text-white">
+        <main className="w-full max-w-full overflow-x-hidden">
+          {children}
+        </main>
       </body>
     </html>
   );
