@@ -1,19 +1,17 @@
 import "./globals.css";
-import { SiteHeader } from "@/components/SiteHeader";
+import SiteHeader from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata = {
   title: "DALMA — Daily Margin",
-  description:
-    "Financial market insights, trading news and market intelligence.",
-  icons: { icon: "/logo.svg" },
+  description: "Financial Markets & Trading Information",
 };
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
     <html lang="en">
       <body>
